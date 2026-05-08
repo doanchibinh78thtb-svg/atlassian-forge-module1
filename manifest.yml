@@ -1,0 +1,24 @@
+modules:
+  jira:issuePanel:
+    - key: module-app-hello-world-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Module-app
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/f9ef325b-2635-4a04-ac28-da440e6c6ecf
+permissions:
+  scopes:
+    - read:jira-work
